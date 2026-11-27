@@ -132,11 +132,11 @@ class WhitelistView(discord.ui.View):
 @bot.event
 async def on_ready():
     print(f"Bot online: {bot.user}")
-    bot.add_view(CheckView())
-    bot.add_view(TicketView())
-    bot.add_view(ServerView())
-    bot.add_view(StaffView())
-    bot.add_view(WhitelistView())
+    try:
+        synced = await tree.sync(guild=discord.Object(id=GUILD_ID))
+        print(f"Syncati {len(synced)} comandi")
+    except Exception as e: print(e)
+        
     try:
         synced = await tree.sync(guild=discord.Object(id=GUILD_ID))
         print(f"Syncati {len(synced)} comandi")
